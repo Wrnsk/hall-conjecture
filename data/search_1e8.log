@@ -1,0 +1,29 @@
+Searching x <= 100,000,000
+  ... x = 10,000,000  (13.5s, 8 examples, min |k|/sqrt(x) = 0.2350)
+  ... x = 20,000,000  (29.7s, 8 examples, min |k|/sqrt(x) = 0.2350)
+  ... x = 30,000,000  (52.2s, 9 examples, min |k|/sqrt(x) = 0.2053)
+  ... x = 40,000,000  (73.8s, 9 examples, min |k|/sqrt(x) = 0.2053)
+  ... x = 50,000,000  (94.0s, 9 examples, min |k|/sqrt(x) = 0.2053)
+  ... x = 60,000,000  (110.7s, 9 examples, min |k|/sqrt(x) = 0.2053)
+  ... x = 70,000,000  (125.8s, 9 examples, min |k|/sqrt(x) = 0.2053)
+  ... x = 80,000,000  (140.4s, 9 examples, min |k|/sqrt(x) = 0.2053)
+  ... x = 90,000,000  (155.5s, 9 examples, min |k|/sqrt(x) = 0.2053)
+
+Done in 170.2s.  Found 9 good examples:
+  x =            2  y =                      3  k =        1  r =   1.414214  gcd = 1
+  x =         5234  y =                 378661  k =       17  r =   4.255670  gcd = 1
+  x =         8158  y =                 736844  k =       24  r =   3.763402  gcd = 2
+  x =        93844  y =               28748141  k =      297  r =   1.031447  gcd = 1
+  x =       367806  y =              223063347  k =      207  r =   2.929807  gcd = 3
+  x =       421351  y =              273505487  k =      618  r =   1.050349  gcd = 1
+  x =       720114  y =              611085363  k =      225  r =   3.771535  gcd = 3
+  x =       939787  y =              911054064  k =      307  r =   3.157740  gcd = 1
+  x =     28187351  y =           149651610621  k =     1090  r =   4.870804  gcd = 1
+
+Cross-check against the published table:
+  all published examples below N reproduced.
+
+No published example below N was missed.
+
+Hall constant C = min |x^3-y^2|/sqrt(x) for 2 <= x <= 100,000,000:
+  C = 0.205305  at x = 28187351, y = 149651610621, k = 1090

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you refer to this material, please cite it as below."
+title: "Hall's conjecture: an exploration"
+abstract: >-
+  A reproducible exploration of Hall's conjecture on gaps between perfect cubes and
+  squares: exact verification of the 79 published good examples, an exhaustive search
+  for x <= 10^8, an empirical test of the standard heuristic, a machine-checked Lean 4
+  dossier of known facts, and an analysis of the Danilov-Elkies infinite family.
+  Contains no new theorem about the conjecture.
+type: software
+license: CC-BY-4.0
+version: 0.1.0
+date-released: 2026-11-28
+authors:
+  - family-names: "Wronskian"
+    # TODO: replace with your real name and, if you have one, your ORCID iD.
+# repository-code: "https://github.com/USER/REPO"   # TODO: fill in after publishing
+keywords:
+  - Hall's conjecture
+  - Mordell equation
+  - abc conjecture
+  - Diophantine approximation
+  - Lean 4
+  - formal verification
