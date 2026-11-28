@@ -30,10 +30,12 @@ def diff (x y : Nat) : Int := (x : Int) ^ 3 - (y : Int) ^ 2
 
 /-! ## The two forms of the conjecture -/
 
-/-- **Strong (original) form**, with the rational constant `C = p/q`.
+/-- **Strong (original) form**, with the rational constant `C = p/q`, `p, q > 0`.
 
-`|x^3 - y^2| > (p/q) * sqrt x`  (both sides non-negative) is equivalent to the
-purely integral inequality `q^2 * (x^3-y^2)^2 > p^2 * x`. -/
+For `p, q > 0` the inequality `|x^3 - y^2| > (p/q) * sqrt x` (both sides are
+non-negative) is equivalent to the purely integral inequality
+`q^2 * (x^3-y^2)^2 > p^2 * x`, which is what the definition below states.
+Only `x > 0` is quantified over; `x <= 0` is irrelevant for the conjecture. -/
 def HallStrong (p q : Nat) : Prop :=
   forall x y : Nat, 0 < x -> y ^ 2 ≠ x ^ 3 ->
     (q : Int) ^ 2 * (diff x y) ^ 2 > (p : Int) ^ 2 * (x : Int)
@@ -197,8 +199,9 @@ theorem published_C_eq_one_47 {p : Nat × Nat} (hp : p ∈ publishedExamples) :
   exact of_decide_eq_true (h p hp)
 
 /-- Sanity check: the smallest member of Danilov's infinite family
-(OEIS A200216), `x = 93844`, is a good example. -/
-theorem danilov_family_starts_good : (diff 93844 28748141) ^ 2 < (93844 : Int) := by
+(OEIS A200216), `x = 93844`, is a good example (both `0 < |k|` and `|k| < sqrt x`). -/
+theorem danilov_family_starts_good :
+    0 < (diff 93844 28748141) ^ 2 ∧ (diff 93844 28748141) ^ 2 < (93844 : Int) := by
   native_decide
 
 /-! ## A computational certificate for `x <= 10^6`
@@ -210,13 +213,16 @@ those with `y = s` or `y = s+1`, where `s = isqrt(x^3)`: if `y <= s-1` then
 monotonicity/ring bookkeeping that would normally come from Mathlib.)
 
 What *is* formalised is the finite arithmetic certificate itself: for every
-`x <= 10^6`, the best of the two candidates satisfies `25 k^2 > x`, i.e.
-`|k| > sqrt(x)/5`.  Together with the reduction this gives Hall's `C = 1/5`
-for all `x <= 10^6`; unsurprisingly the true constant for this range is much
-better (the minimum is `0.2053...` at `x = 28187351`). -/
+`x <= 10^6`, the better of the two candidates satisfies `k = 0` or `25 k^2 > x`,
+i.e. `|k| > sqrt(x)/5` unless `x` is a perfect square.  Together with the
+reduction this gives Hall's `C = 1/5` for all `x <= 10^6`.  (The true constant
+on that range is much better: the minimum of `|k|/sqrt x` for `x <= 10^6` is
+`0.23498...`, attained at `x = 5234`.  The value `0.20530...` at
+`x = 28187351` is the minimum for `x <= 10^8`, not for `x <= 10^6`.) -/
 
 /-- The check performed for a single `x`: look at the two squares closest to `x^3`
-and ask whether the better one already beats `sqrt(x)/5`. -/
+and ask whether the better one already beats `sqrt(x)/5` (or gives `k = 0`,
+which happens exactly when `x` is a perfect square). -/
 def checkX (x : Nat) : Bool :=
   let s := Nat.sqrt (x ^ 3)
   let k1 : Int := (x : Int) ^ 3 - (s : Int) ^ 2

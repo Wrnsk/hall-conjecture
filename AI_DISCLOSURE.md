@@ -6,11 +6,15 @@ was done by the AI, what was checked independently, and what was not.
 ## Who did what
 
 * **Human (repository owner).** Chose the subject and the direction, decided to work on
-  the Danilov–Elkies family, decided to publish, reviewed the output, and is responsible
-  for the content.
+  the Danilov–Elkies family, decided to publish, obtained the two primary sources
+  (Danilov 1982, Elkies 2000), commissioned an independent adversarial review, reviewed
+  the output, and is responsible for the content.
 * **AI agent.** A DeepSeek-based coding agent running in the DeepSeek Harness (DSH),
   session of 2026-11-28. It did the literature search, wrote all Python and Lean code,
   ran the computations, and drafted the prose (including this file).
+* **Second AI (reviewer).** A different model, given only the repository and the prompt
+  in `docs/REVIEW_PROMPT.md`, produced an adversarial review. Its findings, and what was
+  done about each of them, are recorded in `docs/REVIEW_RESPONSE.md`.
 
 No other AI systems were involved in producing this repository.
 
@@ -25,24 +29,28 @@ These claims are backed by code in this repository and can be re-run:
   known examples and finds no others (`python/search.py`).
 * **The Lean file.** `lean/Hall.lean` is checked by Lean's kernel. It contains 8
   theorems. The check is not decorative: appending a false statement makes Lean fail.
-* **The family limit.** The convergence of `|k|/√x` to `54/(25√5)` is computed with exact
-  rational arithmetic (`fractions.Fraction`) to more than 58 digits, and the error is
-  observed to decay geometrically with ratio `L(30) = 1860498` (`python/families.py`).
+* **The family limit.** `python/families.py` checks the Elkies identity (37) exactly at
+  ten integer points; both sides are polynomials of degree ≤ 6, so seven points already
+  force the identity, and the limit `|k|/√x → 54/(25√5)` then follows from the identity
+  rather than from numerics. Separately, the rational deviation
+  `|k_n²/x_n − 54²/5⁵|` is computed exactly and is `< 10^{-58}` at `n = 10`.
 
 ## What was *not* checked
 
 Be careful with the following. They are plausible but unverified.
 
-1. **Literature claims.** Statements about what Danilov, Elkies, Davenport, Aanderaa–
-   Kristiansen–Ruud, or Griffith proved were taken from secondary sources reachable on
-   the web (Wikipedia, arXiv preprints, survey slides, OEIS, Zenodo). The original
-   papers were not consulted. In particular, attributions and constants may be
-   imprecise.
-2. **The heuristic model.** "`N(X) ≈ 0.75 ln X`" and "the probability of no new record
-   is ≈ 24%" are consequences of assuming `‖x^{3/2}‖` is equidistributed. That assumption
-   is *not* proved here (and equidistribution of `x^{3/2}` is itself not known).
-3. **The limit constant.** `r → 25√5/54` is verified numerically to high precision, not
-   proved. The claimed geometric rate is an observation over `n ≤ 10`.
+1. **Literature.** Danilov 1982 and Elkies 2000 were read in the original (the human
+   obtained PDFs). Aanderaa–Kristiansen–Ruud 2018, Davenport 1965 and Griffith's method
+   paper were **not** read; statements resting on them come from secondary sources
+   (Wikipedia, arXiv preprints, OEIS, the dataset README, another review).
+2. **The heuristic model.** `N(X) ≈ c·ln X` is a heuristic; the empirical fit gives
+   `c ≈ 0.75` while the model itself gives `c = 1`. The "probability of no new record
+   ≈ 24%" is a consequence of the model only.
+3. **What the model needs is not equidistribution.** `{n^α}` *is* uniformly distributed
+   mod 1 for non-integer `α > 0` (Fejér, Csillag — a theorem). What the heuristic needs
+   is much stronger: a local, shrinking-target statement about `‖x^{3/2}‖ < 1/(2tx)`
+   with independence across `x`. That is not known, and the model is structurally false
+   at `x = n²`, where `‖x^{3/2}‖ = 0` exactly.
 4. **The "no other family" statement.** It is the output of a deliberately crude scan
    (`x = a·s² + b` with `a ≤ 30`, `|b| ≤ 30`). It is not a systematic search over
    Pell-type families and should not be read as one.
@@ -52,8 +60,15 @@ Be careful with the following. They are plausible but unverified.
 ## Known failure modes of the AI part
 
 The agent can produce confident, well-formatted, and wrong text. In particular it may
-misattribute results, misquote constants, or silently strengthen a theorem. The
-mechanical checks above are the only defence offered here, and they cover arithmetic
+misattribute results, misquote constants, or silently strengthen a theorem. This is not
+hypothetical: the first version of this repository had a wrong count (54 instead of 44
+examples below `10^29`), an invented attribution ("according to D'Mello's survey"),
+a wrong claim that equidistribution of `x^{3/2}` is unknown, a statement about the
+`x ≤ 10^6` range that quoted a value attained at `x = 2.8·10^7`, and a column-filter bug
+that made four scripts include a row they meant to exclude. All were found by the
+independent review and are documented in `docs/REVIEW_RESPONSE.md`.
+
+The mechanical checks above are the only defence offered here, and they cover arithmetic
 and formal statements only — not the prose and not the literature.
 
 ## Third-party data, itself AI-assisted
@@ -70,6 +85,6 @@ it contains were re-verified here, not the completeness claim for `x < 10^45`.
 1. Run the four Python scripts; compare with the tables in the README.
 2. Compile `lean/Hall.lean` with a Lean 4 toolchain; then try to break it.
 3. Pick any literature claim and check it against the original paper.
-4. Use `docs/REVIEW_PROMPT.md` to run an independent adversarial review with another
-   model — keeping in mind that an LLM review is weak evidence compared to Lean and to
-   independent recomputation.
+4. Re-run the review with `docs/REVIEW_PROMPT.md` and compare with
+   `docs/REVIEW_RESPONSE.md` — keeping in mind that an LLM review is weak evidence
+   compared to Lean and to independent recomputation.

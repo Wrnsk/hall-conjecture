@@ -4,6 +4,16 @@ dsh-lean/
 *.ilean
 .lake/
 
+# Primary sources: copyrighted, not redistributed
+0005139v1.pdf
+mzm6024.pdf
+
+# Local extractions of the PDFs (pdftotext / pdftoppm)
+elkies.txt
+danilov.txt
+danilov_fixed.txt
+elk-*.png
+
 # Python
 __pycache__/
 *.pyc

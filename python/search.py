@@ -9,23 +9,14 @@ y = isqrt(x^3)+1), because |x^3 - y^2| < sqrt(x) forces y to be one of them.
 
 Usage:  python search.py [N]
 """
+import csv
 import math
 import sys
 import time
 from math import gcd, isqrt, sqrt
+from pathlib import Path
 
-CSV_EXPECTED = {
-    2: (3, -1),
-    5234: (378661, -17),
-    8158: (736844, -24),
-    93844: (28748141, -297),
-    367806: (223063347, 207),
-    421351: (273505487, -618),
-    720114: (611085363, -225),
-    939787: (911054064, 307),
-    28187351: (149651610621, -1090),
-    110781386: (1166004406095, -8569),
-}
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def search(nmax: int):
@@ -63,23 +54,27 @@ if __name__ == "__main__":
     for x, y, k, r, g in found:
         print(f"  x = {x:>12}  y = {y:>22}  k = {k:>8}  r = {r:>10.6f}  gcd = {g}")
 
-    print("\nCross-check against the published table:")
-    ok = True
-    for x, (y, k) in CSV_EXPECTED.items():
-        if x > N:
-            continue
-        hit = [t for t in found if t[0] == x]
-        if not hit:
-            ok = False
-            print(f"  MISSING: published example x = {x} was not found!")
-        elif hit[0][1] != y or hit[0][2] != abs(k):
-            ok = False
-            print(f"  MISMATCH at x = {x}: got {hit[0][1:3]}, expected {(y, abs(k))}")
-    print("  all published examples below N reproduced." if ok else "  PROBLEMS ABOVE.")
-
-    print(f"\nNo published example below N was missed."
-          if len([1 for x in CSV_EXPECTED if x <= N]) == len(found)
-          else f"\nNOTE: found {len(found)} but published has {len([1 for x in CSV_EXPECTED if x <= N])} below N.")
+    print("\nCross-check against the published table (data/hall_good_examples.csv):")
+    published = {}
+    with open(ROOT / "data" / "hall_good_examples.csv", newline="", encoding="utf-8") as f:
+        for rec in csv.DictReader(f):
+            published[int(rec["x"])] = (int(rec["y"]), int(rec["k"]))
+    expected = {x: v for x, v in published.items() if 2 <= x <= N}
+    got = {t[0]: (t[1], t[2]) for t in found}
+    missing = sorted(set(expected) - set(got))
+    extra = sorted(set(got) - set(expected))
+    wrong = [x for x in expected if x in got and got[x] != (expected[x][0], abs(expected[x][1]))]
+    if missing:
+        print(f"  MISSING (published but not found): {missing}")
+    if extra:
+        print(f"  EXTRA (found but not published): {extra}")
+    if wrong:
+        print(f"  MISMATCH in (y, |k|) at x = {wrong}")
+    if not (missing or extra or wrong):
+        print(f"  exact match: all {len(expected)} published examples with x <= {N:,} reproduced, "
+              f"and no others found.")
+    else:
+        print("  PROBLEMS ABOVE.")
 
     (kn, xn), x, y, k = best
     print(f"\nHall constant C = min |x^3-y^2|/sqrt(x) for 2 <= x <= {N:,}:")

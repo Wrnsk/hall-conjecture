@@ -34,6 +34,7 @@ def load_rows(path=CSV):
                     k=int(rec["k"]),
                     r_pub=float(rec["r"]),
                     status=rec["status"],
+                    range=rec["range"],
                 )
             )
     return rows
@@ -72,7 +73,7 @@ def counting(rows):
     print(f"{'X':>8} {'N(X) exact':>11} {'ln X':>8} {'N/ln X':>8}")
     for e in (6, 7, 8, 9, 12, 15, 18, 21, 24, 27, 29, 32, 36, 39, 42, 45):
         X = 10**e
-        n = sum(1 for r in rows if r["x"] <= X and "not complete" not in r["status"])
+        n = sum(1 for r in rows if r["x"] <= X and "not complete" not in r["range"])
         # the last row is beyond 10^45; only count rows marked complete
         print(f"1e{e:<6} {n:>11} {math.log(X):>8.2f} {n/math.log(X):>8.3f}")
 
@@ -88,7 +89,8 @@ def records(rows):
 
 def summary(rows):
     print("\n=== summary ===")
-    print(f"examples: {len(rows)}")
+    n_complete = sum(1 for r in rows if "not complete" not in r["range"])
+    print(f"rows: {len(rows)}  ({n_complete} complete below 10^45, {len(rows) - n_complete} above)")
     print(f"max r    : {max(r['r'] for r in rows):.4f}  at x = {max(rows, key=lambda t: t['r'])['x']}")
     print(f"min |k|  : {min(abs(r['k']) for r in rows)}")
     print(f"non-coprime (gcd>1): {[r['x'] for r in rows if r['gcd'] > 1][:5]}")

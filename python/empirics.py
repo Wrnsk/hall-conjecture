@@ -32,7 +32,7 @@ def load():
     rows = []
     with open(CSV, newline="", encoding="utf-8") as f:
         for rec in csv.DictReader(f):
-            if "not complete" in rec["status"]:
+            if "not complete" in rec["range"]:
                 continue
             rows.append((int(rec["x"]), int(rec["y"]), int(rec["k"]), float(rec["r"])))
     rows.sort()

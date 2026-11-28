@@ -9,7 +9,10 @@ abstract: >-
   Contains no new theorem about the conjecture.
 type: software
 license: CC-BY-4.0
-version: 0.1.0
+notes: >-
+  The repository is dual-licensed: text, data and figures are CC BY 4.0 (LICENSE);
+  the code in python/ and lean/ is MIT (LICENSE-CODE).
+version: 0.2.0
 date-released: 2026-11-28
 authors:
   - family-names: "Wronskian"

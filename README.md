@@ -23,18 +23,18 @@ The long-form write-up (in Russian) is [`docs/REPORT.md`](docs/REPORT.md).
 
 | result | how it was obtained |
 |---|---|
-| All 79 published "good examples" (`0 < |x³−y²| < √x`, complete for `x < 10^45`) re-verified from scratch | exact integer arithmetic, `python/analysis.py` |
-| Exhaustive search for `2 ≤ x ≤ 10^8`: exactly the 9 examples already in the literature; `min |x³−y²|/√x = 0.205305` at `x = 28187351` | `python/search.py` |
+| All 79 rows of the published dataset (`0 < |x³−y²| < √x`; 78 of them complete below `10^45`, the last one above) re-verified from scratch | exact integer arithmetic, `python/analysis.py` |
+| Exhaustive search for `2 ≤ x ≤ 10^8`: exactly the 9 examples already in the literature; `min |x³−y²|/√x = 0.205305` at `x = 28187351` (and `0.234981` at `x = 5234` for `x ≤ 10^6`) | `python/search.py` |
 | Hall's own constant `C = 1/5` holds up to `10^8` (with 2.6% to spare) and dies at `x = 5853886516781223`, where `r = 46.6005` | `python/search.py`, `lean/Hall.lean` |
-| Counting function `N(X)` grows like `c·ln X` with `c ≈ 0.75`, as the equidistribution heuristic predicts | `python/empirics.py` |
-| The absence of a record since 1998 is *not* evidence for boundedness: under the same heuristic the probability is ≈ 24% | `python/empirics.py` |
-| The Danilov–Elkies family is `x = 5s² − 1` with `s = (L(30n−15) + 6(−1)^{n+1})/10`; along it `|k|/√x → 54/(25√5)` and `r → 25√5/54 = 1.035216656...`, so the family cannot disprove the strong form | `python/families.py`, exact rationals |
+| `N(X)` is close to `c·ln X` with `c ≈ 0.75` (empirical fit; the equidistribution heuristic itself predicts `c = 1`) | `python/empirics.py` |
+| The absence of a record since 1998 is *not* evidence for boundedness: under the heuristic the probability is ≈ 24% | `python/empirics.py` |
+| The Danilov–Elkies family is `x = 5s² − 1` with `s = (L(30n−15) + 6(−1)^{n+1})/10`; along it `\|k\|/√x → 54/(25√5)` and `r → 25√5/54 = 1.035216656...`, so the family cannot disprove the strong form | `python/families.py`; the limit follows from Elkies' identity (37), not just from numerics |
 | No second parametric family is visible: the only shape shared by ≥ 3 published examples is `x = 5s² − 1` | `python/families.py` |
-| A machine-checked Lean 4 dossier: 8 theorems, no Mathlib, compiles in ~9 s | `lean/Hall.lean` |
+| A machine-checked Lean 4 dossier: 8 theorems, no Mathlib, compiles in under 10 s | `lean/Hall.lean` |
 
 The Lean file proves, among other things, that `C = 1/5` and `C = 1/46` both fail
-(counterexample: Elkies 1998), that `C = 1/47` is consistent with all 79 published
-examples, and a finite arithmetic certificate for `x ≤ 10^6`.
+(counterexample: Elkies' 1998 pair), that `C = 1/47` is consistent with all 79 rows,
+and a finite arithmetic certificate for `x ≤ 10^6`.
 
 ## Layout
 
@@ -92,18 +92,27 @@ produced with AI assistance.
 
 ## What is *not* here
 
-* No proof, disproof, or partial result about Hall's conjecture.
-* No improvement of Elkies' counting bound `O(√X log X)`.
-* The "`N(X) ≈ 0.75·ln X`" and "24%" figures come from a **heuristic model**
-  (uniform distribution of `‖x^{3/2}‖`), not from a theorem.
-* The limit `54/(25√5)` is verified numerically to > 58 digits with exact rational
-  arithmetic, not proved.
-* Literature statements were taken from secondary sources (Wikipedia, arXiv preprints,
-  survey slides, OEIS). They were not independently checked against the original papers.
+* No proof, disproof, or partial result about Hall's conjecture itself.
+* No improvement of the counting bound `O(√X·log^{O(1)}X)` that follows from Elkies' algorithm.
+* The `0.75` in "`N(X) ≈ 0.75·ln X`" is an **empirical fit**, not a prediction of the
+  heuristic (which gives coefficient 1). The "24%" figure rests on the heuristic model
+  (uniform `‖x^{3/2}‖`), not on a theorem.
+* The limit `54/(25√5)` along the family is *derived* from Elkies' identity (37), and the
+  identity is checked at ten integer points with the degree argument (both sides have
+  degree ≤ 6, so seven points suffice). The rational deviation `|k²/x − 54²/5⁵| < 10^-58`
+  is exact arithmetic; the limit value itself is irrational and is only printed.
+* Literature: the two primary sources (Danilov 1982, Elkies 2000) were read for this
+  version, but Aanderaa–Kristiansen–Ruud 2018, Davenport 1965 and Griffith's method
+  paper were not. Claims resting only on Wikipedia or on a dataset README are flagged.
 * No general finite verification in Lean: `certificate_1e6` checks the two candidate
   squares for every `x ≤ 10^6`, but the elementary reduction lemma that turns this into
   a statement about *all* `y` is not formalised (it is one paragraph of monotonicity
   and ring bookkeeping, much easier with Mathlib).
+
+An independent adversarial review of the first version found several real errors
+(a wrong count, a wrong attribution, a column-filter bug in four scripts, and two
+misleading sentences). All of them were reproduced and fixed; see
+[`docs/REVIEW_RESPONSE.md`](docs/REVIEW_RESPONSE.md).
 
 ## License
 

@@ -38,7 +38,7 @@ def font(sz, bold=False):
 rows = []
 with open(ROOT / "data" / "hall_good_examples.csv", newline="", encoding="utf-8") as f:
     for rec in csv.DictReader(f):
-        if "not complete" in rec["status"]:
+        if "not complete" in rec["range"]:
             continue
         rows.append((int(rec["x"]), float(rec["r"])))
 
@@ -88,7 +88,7 @@ for x, r in rows:
 d.text((fx(26.5), fy(46.6005) - 24), "Elkies 1998:  r = 46.600  (x = 5.85e15), never beaten",
        fill=(170, 30, 30), font=f_lab)
 d.text((fx(16.5), fy(26) - 16), "model:  r_max ~ ln x", fill=(120, 120, 120), font=f_lab)
-d.text((fx(0.9), fy(78)), "79 known good examples (complete below 1e45)", fill=(40, 40, 40), font=f_lab)
+d.text((fx(0.9), fy(78)), "78 known good examples (complete below 1e45)", fill=(40, 40, 40), font=f_lab)
 d.text((fx(0.9), fy(60)), "each dot is one x", fill=(90, 90, 90), font=f_lab)
 
 img.save(OUT)

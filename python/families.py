@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
 The Danilov-Elkies family: exact structure, exact limit constant, and a test for
-other families hiding in the published data.
+other families in the published data.
 
 Everything is computed with exact integer / rational arithmetic (`fractions.Fraction`);
 `decimal` is used only to print a square root.
 
-Results (all re-checked below):
+Results, all re-checked below:
 
   * x_n = (14 + 12*sgn*L(30n-15) + L(60n-30))/20 is an integer, and
         x_n = 5 s_n^2 - 1,      s_n = (L(30n-15) + 6*sgn)/10,
-    where sgn = (-1)^(n+1).
-  * every x_n is a good example, and the ratio r_n = sqrt(x_n)/|k_n| converges;
-  * 1/r_n^2 -> 2916/3125 = 54^2/5^5 exactly,  i.e.  r_inf = 25*sqrt(5)/54;
-  * the convergence is geometric, error ~ (golden ratio)^(-30n);
-  * no second family is visible as repeated values of r in the published list.
+    where sgn = (-1)^(n+1)  (checked for n = 1..25);
+  * every x_n is a good example;
+  * Elkies' identity (ANTS-IV 2000, eq. (37)) -- verified here, degree <= 6 both
+    sides -- gives at once
+        1/r_n^2 = k_n^2/x_n --> 2916/3125 = 54^2/5^5,
+    i.e. |k|/sqrt(x) --> 54/(25*sqrt(5)) and r --> 25*sqrt(5)/54;
+  * in terms of s the integrality condition is the negative Pell equation
+        (5s+3)^2 - 125 w^2 = -1;
+  * no second family shows up as repeated values of r, nor as a quadratic shape
+    x = a s^2 + b shared by three or more published examples.
 """
 import csv
 import math
@@ -25,9 +30,6 @@ from pathlib import Path
 getcontext().prec = 120
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "hall_good_examples.csv"
-
-R_INF_SQ = Fraction(2916, 3125)      # the conjectured / observed limit of 1/r^2
-GOLDEN = (1 + 5 ** 0.5) / 2
 
 
 def lucas(k: int) -> int:
@@ -49,56 +51,104 @@ def family(n: int):
     return x, s, y, k
 
 
+# --- Elkies (2000), identity (37) -------------------------------------------
+def X(t: int) -> int:
+    return 5 ** 5 * t * t - 3000 * t + 719
+
+
+def A(t: int) -> int:
+    return 5 ** 3 * t * t - 114 * t + 26
+
+
+def B(t: int) -> int:
+    return 5 ** 6 * t * t - 5 ** 3 * 123 * t + 3781
+
+
+def identity_lhs(t: int) -> int:
+    return X(t) ** 3 - A(t) * B(t) ** 2
+
+
+def identity_rhs(t: int) -> int:
+    return 27 * (2 * t - 1)
+
+
 def main():
-    print("=== structure of the family ===")
-    print(f"{'n':>2} {'x = 5s^2-1 ?':>13} {'s = (L+6sgn)/10 ?':>18} {'k':>10} {'r':>12}")
+    print("=== 1. structure of the family (n = 1..25) ===")
+    print(f"{'n':>2} {'digits of x':>11} {'x = 5s^2-1':>11} {'s = (L+6sgn)/10':>16} {'good example':>12}")
+    maxdigits = 0
+    for n in range(1, 26):
+        x, s, y, k = family(n)
+        ok_shape = (5 * s * s - 1 == x)
+        sgn = 1 if n % 2 == 1 else -1
+        ok_s = (s == (lucas(30 * n - 15) + 6 * sgn) // 10)
+        ok_good = 0 < abs(k) and k * k < x
+        maxdigits = max(maxdigits, len(str(x)))
+        assert ok_shape and ok_s and ok_good, n
+        if n <= 4 or n == 25:
+            print(f"{n:>2} {len(str(x)):>11} {str(ok_shape):>11} {str(ok_s):>16} {str(ok_good):>12}")
+    print(f"  ... all 25 checked; largest x has {maxdigits} digits")
+
+    print("\n=== 2. exact convergence to 1/r^2 = 2916/3125 = 54^2/5^5 ===")
+    print("   (the deviation below is an exact rational, not a float)")
+    prev = None
     for n in range(1, 13):
         x, s, y, k = family(n)
-        ok1 = 5 * s * s - 1 == x
-        sgn = 1 if n % 2 == 1 else -1
-        ok2 = s == (lucas(30 * n - 15) + 6 * sgn) // 10
-        r = Decimal(x).sqrt() / Decimal(abs(k))
-        print(f"{n:>2} {str(ok1):>13} {str(ok2):>18} {k:>10} {float(r):>12.9f}")
-
-    print("\n=== exact convergence to 1/r^2 = 2916/3125 = 54^2/5^5 ===")
-    print("   (the difference below is computed as an exact rational)")
-    prev = None
-    for n in range(1, 11):
-        x, s, y, k = family(n)
-        target = Fraction(2916, 3125)
-        actual = Fraction(k * k, x)
-        err = abs(actual - target)
+        err = abs(Fraction(k * k, x) - Fraction(2916, 3125))
         zeros = 0
         e = err
         while e < Fraction(1, 10):
             e *= 10
             zeros += 1
-        ratio = "" if prev is None else f"  (prev/this = {float(Fraction(prev, err)):.0f})"
-        print(f"  n = {n:>2}: |x/k^2 - 2916/3125| < 1e-{zeros}{ratio}")
+        ratio = "" if prev is None else f"   previous/this = {float(Fraction(prev, err)):.1f}"
+        print(f"  n = {n:>2}: |k^2/x - 2916/3125| < 1e-{zeros}{ratio}")
         prev = err
+    print(f"  deviation ratio tends to L(30) = {lucas(30)}; equality is only asymptotic.")
 
-    print(f"\n  r_inf = 25*sqrt(5)/54 = {Decimal(25) * Decimal(5).sqrt() / 54:.50f}")
-    print(f"  1/r_inf = 54/(25*sqrt(5)) = {Fraction(54, 1) / (Fraction(25) * Fraction(5)) if False else Decimal(54) / (Decimal(25) * Decimal(5).sqrt()):.50f}")
-    print("  This matches 5^(-5/2)*54 = 54/55.9017... quoted in the literature.")
+    print("\n=== 3. the identity behind the family (Elkies 2000, eq. (37)) ===")
+    print("   X(t)^3 - A(t)*B(t)^2 = 27(2t-1)  for every integer t,")
+    print("   X = 5^5 t^2 - 3000t + 719,  A = 5^3 t^2 - 114t + 26,")
+    print("   B = 5^6 t^2 - 5^3*123 t + 3781.")
+    pts = [-5, -2, -1, 0, 1, 2, 3, 7, 100, 10 ** 6]
+    bad = [t for t in pts if identity_lhs(t) != identity_rhs(t)]
+    print(f"   checked exactly at t = {pts}: {'all hold' if not bad else bad}")
+    print("   both sides are polynomials of degree <= 6 (deg X^3 = 6, deg A*B^2 = 6),")
+    print("   so equality at 7 distinct points is an identity.")
 
-    print("\n=== is there a second family in the published data? ===")
+    print("\n   Consequence.  If A(t) is a perfect square, w^2 = A(t), then")
+    print("   (x, y) = (X(t), w*B(t)) is integral and  |k| = 27|2t-1|, so")
+    print("        |k|/sqrt(x) = 27|2t-1| / sqrt(5^5 t^2 - 3000t + 719)  -->  54/(25*sqrt(5)).")
+    print(f"   54/(25*sqrt(5)) = {Decimal(54) / (Decimal(25) * Decimal(5).sqrt()):.20f}")
+    print(f"   r_inf = 25*sqrt(5)/54 = {Decimal(25) * Decimal(5).sqrt() / 54:.20f}")
+
+    print("\n=== 4. the family as a negative Pell equation ===")
+    print("   x = 5s^2 - 1 with s = 25t - 12, and A(t) = (5s^2 + 6s + 2)/25, so")
+    print("   A(t) is a perfect square  <=>  (5s+3)^2 - 125 w^2 = -1  is solvable.")
+    for t in (-5, 0, 3, -34):
+        s = 25 * t - 12
+        a = A(t)
+        w = math.isqrt(a)
+        ok = w * w == a
+        extra = f", w = {w}, (5s+3)^2 - 125w^2 = {(5*s+3)**2 - 125*w*w}" if ok else ""
+        print(f"     t = {t:>4}: s = {s:>7}, A = {a:>12}, square? {ok}{extra}")
+
+    print("\n=== 5. is there a second family in the published data? ===")
     rows = []
     with open(CSV, newline="", encoding="utf-8") as f:
         for rec in csv.DictReader(f):
-            if "not complete" not in rec["status"]:
-                rows.append((int(rec["x"]), float(rec["r"])))
+            if "not complete" in rec["range"]:
+                continue
+            rows.append((int(rec["x"]), float(rec["r"])))
+    print(f"  {len(rows)} examples complete below 10^45")
     seen = {}
     for x, r in rows:
         seen.setdefault(round(r, 6), []).append(x)
     dup = {r: xs for r, xs in seen.items() if len(xs) > 1}
     print("  repeated values of r (rounded to 6 digits):")
     for r, xs in dup.items():
-        print(f"    r = {r}:  x = {xs}")
+        print(f"    r = {r}:  {len(xs)} examples, smallest x = {min(xs)}")
     if not dup:
         print("    none")
 
-    print("\n=== scan for other 'quadratic' families: x = a*s^2 + b with small a, b ===")
-    print("  (a shape shared by >= 3 published examples would be a candidate family)")
     hits = {}
     for x, r in rows:
         for a in range(1, 31):
@@ -110,13 +160,10 @@ def main():
                 if s * s == n // a:
                     hits.setdefault((a, b), []).append(x)
     promising = {k: v for k, v in hits.items() if len(v) >= 3}
-    if not promising:
-        print("    nothing with >= 3 members")
+    print("\n  quadratic shapes x = a*s^2 + b (a <= 30, |b| <= 30) shared by >= 3 examples:")
     for (a, b), xs in sorted(promising.items(), key=lambda t: -len(t[1])):
-        print(f"    x = {a}*s^2 + ({b}):  {len(xs)} examples, e.g. {xs[:3]}")
-    print(f"\n  the four Danilov members: {[x for x, r in rows if round(r, 6) == 1.035217]}")
-    print(f"  check x + 1 == 5*s^2 for them: "
-          f"{[ (x + 1) % 5 == 0 and math.isqrt((x + 1) // 5) ** 2 == (x + 1) // 5 for x in [93844, 322001299796379844] ]}")
+        print(f"    x = {a}*s^2 + ({b}):  {len(xs)} examples")
+    print("  (the scan is crude and is not a systematic search over Pell families)")
 
 
 if __name__ == "__main__":
