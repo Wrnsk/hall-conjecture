@@ -39,8 +39,9 @@ These claims are backed by code in this repository and can be re-run:
 
 Be careful with the following. They are plausible but unverified.
 
-1. **Literature.** Danilov 1982 and Elkies 2000 were read in the original (the human
-   obtained PDFs). Aanderaa–Kristiansen–Ruud 2018, Davenport 1965 and Griffith's method
+1. **Literature.** Danilov 1982, Elkies 2000 and the AKR preliminary report
+   (arXiv:1401.4345) were read in the original (the human obtained the PDFs).
+   The published Math. Comp. version of AKR, Davenport 1965 and Griffith's method
    paper were **not** read; statements resting on them come from secondary sources
    (Wikipedia, arXiv preprints, OEIS, the dataset README, another review).
 2. **The heuristic model.** `N(X) ≈ c·ln X` is a heuristic; the empirical fit gives

@@ -17,7 +17,7 @@ date-released: 2026-11-28
 authors:
   - family-names: "Wronskian"
     # TODO: replace with your real name and, if you have one, your ORCID iD.
-# repository-code: "https://github.com/wrnsk/hall-conjecture"   # uncomment after publishing
+repository-code: "https://github.com/Wrnsk/hall-conjecture"
 keywords:
   - Hall's conjecture
   - Mordell equation

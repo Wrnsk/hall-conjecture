@@ -78,8 +78,11 @@ which is exactly why `1/2` is the end of the line. The report now says that.
 
 ## What remains weak
 
-1. `Aanderaa–Kristiansen–Ruud (2018)`, `Davenport (1965)` and the method paper behind
-   the 2026 dataset were still not read.
+1. `Davenport (1965)` and the method paper behind the 2026 dataset were still not read.
+   The AKR preprint (arXiv:1401.4345) *was* obtained afterwards and settles E1 by
+   inspection: its Table 1 has example #44 at `x = 3690445383173227306376634720 < 10^29`
+   and #45 at `1.63·10^29` already above, so there are exactly 44 examples below
+   `10^29`. (Only the preliminary report was read, not the published Math. Comp. version.)
 2. The completeness claim for `x < 10^45` is taken from the dataset's own README.
 3. The 24% figure is model-dependent; with the empirical `0.75` normalisation it would
    be 34%.
@@ -87,3 +90,22 @@ which is exactly why `1/2` is the end of the line. The report now says that.
 
 None of these affect the machine-checked parts (Lean, the 79 rows, the `10^8` search,
 the identity check).
+
+## Round 2: what the primary sources changed
+
+After the review, three primary sources were obtained and read: Danilov 1982,
+Elkies 2000, and the AKR preliminary report (arXiv:1401.4345). This produced one
+correction of substance that neither the reviewer nor I had:
+
+* **Danilov 1982 states `|k| < 433·√2·√x`**, not the sharp constant. The constant
+  `5^{-5/2}·54 = 0.96598` belongs to the identity (37) that Elkies attributes to the
+  same paper; neither that identity nor `0.966` appears in the 1982 note as far as we
+  can tell. The report's §2.1 conflated the two and now separates them.
+* Because identity (37) is in hand, the limit `54/(25√5)` along the family is now
+  **derived** rather than measured (§4.4), and the family is identified with the
+  negative Pell equation `(5s+3)² − 125w² = −1`.
+* The AKR table independently confirms the count of 44 (E1).
+
+The second review round therefore has a clear target: the new §2.1 and §4.4, and the
+two claims that still rest on secondary sources (Davenport 1965, the completeness
+statement for `x < 10^45`).
