@@ -39,11 +39,12 @@ These claims are backed by code in this repository and can be re-run:
 
 Be careful with the following. They are plausible but unverified.
 
-1. **Literature.** Danilov 1982, Elkies 2000 and the AKR preliminary report
-   (arXiv:1401.4345) were read in the original (the human obtained the PDFs).
-   The published Math. Comp. version of AKR, Davenport 1965 and Griffith's method
-   paper were **not** read; statements resting on them come from secondary sources
-   (Wikipedia, arXiv preprints, OEIS, the dataset README, another review).
+1. **Literature.** Danilov 1982, Elkies 2000, the AKR preliminary report
+   (arXiv:1401.4345) and Zannier 1995 were read in the original (the human obtained
+   the PDFs). The published Math. Comp. version of AKR, Davenport 1965 itself, and
+   Griffith's method paper were **not** read; statements resting on them come from
+   secondary sources. In particular, Davenport's bound is quoted from Zannier's
+   Acta Arithmetica paper, which states it verbatim on its first page.
 2. **The heuristic model.** `N(X) ≈ c·ln X` is a heuristic; the empirical fit gives
    `c ≈ 0.75` while the model itself gives `c = 1`. The "probability of no new record
    ≈ 24%" is a consequence of the model only.

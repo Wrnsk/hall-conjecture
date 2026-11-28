@@ -83,6 +83,8 @@ which is exactly why `1/2` is the end of the line. The report now says that.
    inspection: its Table 1 has example #44 at `x = 3690445383173227306376634720 < 10^29`
    and #45 at `1.63·10^29` already above, so there are exactly 44 examples below
    `10^29`. (Only the preliminary report was read, not the published Math. Comp. version.)
+   Davenport's two-page note is still unread, but its statement is now quoted verbatim
+   from Zannier's Acta Arithmetica paper (1995), which opens with it: see §2.4.
 2. The completeness claim for `x < 10^45` is taken from the dataset's own README.
 3. The 24% figure is model-dependent; with the empirical `0.75` normalisation it would
    be 34%.
