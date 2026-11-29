@@ -34,6 +34,10 @@ footprint low enough to compile on a 6 GB machine). It proves:
 | `pell_family` | if `(5s+3)² − 125w² = −1` then `(5s²−1, w(25s²−15s+1))` has `25(x³−y²) = 27(2s−1)` |
 | `pell_good` | for `\|s\| ≥ 100` that pair satisfies `\|k\| < √x` |
 | `pell_infinite` | `X² − 125W² = −1` has solutions with `X` arbitrarily large |
+| `five_dvd` | `X² ≡ −1 (mod 5)` forces `X ≡ ±2 (mod 5)` |
+| `exists_s` | some sign of `X` is `≡ 3 (mod 5)`, giving an integer `s = (±X−3)/5` |
+| `pell_infinite_s` | the same with `(5s+3)² − 125w² = −1` and `\|s\|` arbitrarily large |
+| **`infinitely_many_good`** | **for every `N` there is `(x, y)` with `x ≥ N`, `x³ ≠ y²` and `\|x³−y²\| < √x`** |
 | `le_sqrt_cube` | `x ≤ Nat.sqrt (x³)` |
 | `candidate_int` | if `25k² ≤ x` then `y` is one of the two integers closest to `x^{3/2}` |
 | `certificate_both` | the finite check passes for both candidates, all `x ≤ 10^6` |

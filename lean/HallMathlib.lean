@@ -278,6 +278,74 @@ theorem pell_infinite (N : ℤ) : ∃ X W : ℤ, N ≤ X ∧ X ^ 2 - 125 * W ^ 2
   have := pellP_ge n
   linarith
 
+
+/-- `X^2 ≡ -1 (mod 5)` forces `X ≡ ±2 (mod 5)`. -/
+lemma five_dvd (X W : ℤ) (h : X ^ 2 - 125 * W ^ 2 = -1) :
+    (5:ℤ) ∣ X - 2 ∨ (5:ℤ) ∣ X + 2 := by
+  have h0 : 0 ≤ X % 5 := Int.emod_nonneg X (by norm_num)
+  have h5 : X % 5 < 5 := Int.emod_lt_of_pos X (by norm_num)
+  have hm : X ^ 2 - 4 = 5 * (25 * W ^ 2 - 1) := by linarith
+  have hr : X % 5 = 0 ∨ X % 5 = 1 ∨ X % 5 = 2 ∨ X % 5 = 3 ∨ X % 5 = 4 := by omega
+  rcases hr with h | h | h | h | h
+  · exfalso
+    have hd : (5:ℤ) ∣ X := by rw [Int.dvd_iff_emod_eq_zero]; omega
+    obtain ⟨q, hq⟩ := hd
+    rw [show X = 5 * q by omega] at hm
+    ring_nf at hm
+    omega
+  · exfalso
+    have hd : (5:ℤ) ∣ X - 1 := by rw [Int.dvd_iff_emod_eq_zero]; omega
+    obtain ⟨q, hq⟩ := hd
+    rw [show X = 5 * q + 1 by omega] at hm
+    ring_nf at hm
+    omega
+  · left; omega
+  · right; omega
+  · exfalso
+    have hd : (5:ℤ) ∣ X - 4 := by rw [Int.dvd_iff_emod_eq_zero]; omega
+    obtain ⟨q, hq⟩ := hd
+    rw [show X = 5 * q + 4 by omega] at hm
+    ring_nf at hm
+    omega
+
+/-- One of `±X` is `≡ 3 (mod 5)`, so `s = (±X - 3)/5` is an integer. -/
+lemma exists_s (X W : ℤ) (h : X ^ 2 - 125 * W ^ 2 = -1) :
+    ∃ s : ℤ, (5 * s + 3 = X ∨ 5 * s + 3 = -X) := by
+  rcases five_dvd X W h with ⟨k, hk⟩ | ⟨k, hk⟩
+  · exact ⟨-k - 1, Or.inr (by omega)⟩
+  · exact ⟨k - 1, Or.inl (by omega)⟩
+
+/-- **Infinitely many solutions in the `s` variable.** -/
+theorem pell_infinite_s (N : ℤ) :
+    ∃ s w : ℤ, N ≤ |s| ∧ (5 * s + 3) ^ 2 - 125 * w ^ 2 = -1 := by
+  obtain ⟨X, W, hX, h⟩ := pell_infinite (5 * N + 8)
+  obtain ⟨s, hs⟩ := exists_s X W h
+  refine ⟨s, W, ?_, ?_⟩
+  · have h1 : s ≤ |s| := le_abs_self s
+    have h2 : -s ≤ |s| := neg_le_abs s
+    rcases hs with h3 | h3 <;> omega
+  · rcases hs with h3 | h3 <;> rw [h3] <;> simpa using h
+
+/-- **Infinitely many good examples.**  For every `N` there is a pair `(x, y)` with
+`x ≥ N`, `x^3 ≠ y^2` and `|x^3 - y^2| < √x` (in the multiplied form
+`(25 k)^2 < 625 x`). -/
+theorem infinitely_many_good (N : ℤ) :
+    ∃ x y : ℤ, N ≤ x ∧ x ^ 3 - y ^ 2 ≠ 0 ∧ (25 * (x ^ 3 - y ^ 2)) ^ 2 < 625 * x := by
+  obtain ⟨s, w, hsN, hs⟩ := pell_infinite_s (max N 100)
+  have hs100 : 100 ≤ |s| := le_trans (le_max_right _ _) hsN
+  have hNs : N ≤ |s| := le_trans (le_max_left _ _) hsN
+  have hA := pell_family s w hs
+  have hB := pell_good s hs100
+  refine ⟨5 * s ^ 2 - 1, w * (25 * s ^ 2 - 15 * s + 1), ?_, ?_, ?_⟩
+  · nlinarith [hs100, hNs, sq_abs s]
+  · intro hk
+    have h0 : 27 * (2 * s - 1) = 0 := by rw [← hA, hk]; ring
+    have hle : |s| ≤ 1 := by
+      rw [abs_le]
+      constructor <;> linarith
+    linarith
+  · nlinarith [hA, hB]
+
 open Filter Topology
 
 /-- **The limit along the family** (the asymptotic step of the report, 4.4):
