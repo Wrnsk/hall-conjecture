@@ -85,7 +85,7 @@ for x, r in rows:
     d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=(30, 70, 160), outline="white")
 
 # annotations
-d.text((fx(26.5), fy(46.6005) - 24), "Elkies 1998:  r = 46.600  (x = 5.85e15), never beaten",
+d.text((fx(26.5), fy(46.6005) - 24), "Elkies 1998/2000:  r = 46.600  (x = 5.85e15), never beaten",
        fill=(170, 30, 30), font=f_lab)
 d.text((fx(16.5), fy(26) - 16), "model:  r_max ~ ln x", fill=(120, 120, 120), font=f_lab)
 d.text((fx(0.9), fy(78)), "78 known good examples (complete below 1e45)", fill=(40, 40, 40), font=f_lab)

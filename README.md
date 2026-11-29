@@ -30,10 +30,10 @@ The long-form write-up (in Russian) is [`docs/REPORT.md`](docs/REPORT.md).
 | The absence of a record since 1998 is *not* evidence for boundedness: under the heuristic the probability is ≈ 24% | `python/empirics.py` |
 | The Danilov–Elkies family is `x = 5s² − 1` with `s = (L(30n−15) + 6(−1)^{n+1})/10`; along it `\|k\|/√x → 54/(25√5)` and `r → 25√5/54 = 1.035216656...`, so the family cannot disprove the strong form | `python/families.py`; the limit follows from Elkies' identity (37), not just from numerics |
 | No second parametric family is visible: the only shape shared by ≥ 3 published examples is `x = 5s² − 1` | `python/families.py` |
-| A machine-checked Lean 4 dossier: 8 theorems, no Mathlib, compiles in under 10 s | `lean/Hall.lean` |
+| A machine-checked Lean 4 dossier: 8 theorems, no Mathlib, compiles in 10–20 s depending on the machine | `lean/Hall.lean` |
 
 The Lean file proves, among other things, that `C = 1/5` and `C = 1/46` both fail
-(counterexample: Elkies' 1998 pair), that `C = 1/47` is consistent with all 79 rows,
+(counterexample: Elkies' pair, announced 1998 and published in 2000), that `C = 1/47` is consistent with all 79 rows,
 and a finite arithmetic certificate for `x ≤ 10^6`.
 
 ## Layout

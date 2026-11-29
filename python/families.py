@@ -114,6 +114,21 @@ def main():
     print("   both sides are polynomials of degree <= 6 (deg X^3 = 6, deg A*B^2 = 6),")
     print("   so equality at 7 distinct points is an identity.")
 
+    # The same identity is Danilov's 1984 letter, eq. (1), in other variables.
+    def danilov1984(u):
+        return (u * u + 4 * u - 1) ** 3 - ((u + 5) ** 2 + 1) * (u * u + u - 1) ** 2
+
+    bad2 = [t for t in pts if danilov1984(u := 125 * t - 62) != 54 * u - 27]
+    subst_ok = all(
+        (125 * t - 62) ** 2 + 4 * (125 * t - 62) - 1 == 5 * X(t)
+        and ((125 * t - 62) + 5) ** 2 + 1 == 125 * A(t)
+        and (125 * t - 62) ** 2 + (125 * t - 62) - 1 == B(t)
+        for t in pts
+    )
+    print(f"   Danilov (1984), identity (1): (u^2+4u-1)^3 - [(u+5)^2+1](u^2+u-1)^2 = 54u-27")
+    print(f"     checked at u = 125t-62 for the same t: {'all hold' if not bad2 else bad2}")
+    print(f"     and the substitution maps it to (37): {subst_ok}")
+
     print("\n   Consequence.  If A(t) is a perfect square, w^2 = A(t), then")
     print("   (x, y) = (X(t), w*B(t)) is integral and  |k| = 27|2t-1|, so")
     print("        |k|/sqrt(x) = 27|2t-1| / sqrt(5^5 t^2 - 3000t + 719)  -->  54/(25*sqrt(5)).")

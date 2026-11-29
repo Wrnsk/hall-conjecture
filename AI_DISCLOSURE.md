@@ -39,12 +39,13 @@ These claims are backed by code in this repository and can be re-run:
 
 Be careful with the following. They are plausible but unverified.
 
-1. **Literature.** Danilov 1982, Elkies 2000, the AKR preliminary report
-   (arXiv:1401.4345) and Zannier 1995 were read in the original (the human obtained
-   the PDFs). The published Math. Comp. version of AKR, Davenport 1965 itself, and
-   Griffith's method paper were **not** read; statements resting on them come from
-   secondary sources. In particular, Davenport's bound is quoted from Zannier's
-   Acta Arithmetica paper, which states it verbatim on its first page.
+1. **Literature.** Danilov 1982, Danilov 1984 (the "letter to the editor", read from
+   page renders), Elkies 2000, the AKR preliminary report (arXiv:1401.4345) and
+   Zannier 1995 were read in the original. The published Math. Comp. version of AKR,
+   Davenport 1965 itself, and Griffith's method paper were **not** read; statements
+   resting on them come from secondary sources. In particular, Davenport's bound is
+   quoted from Zannier's Acta Arithmetica paper, which states it verbatim on its first
+   page.
 2. **The heuristic model.** `N(X) ≈ c·ln X` is a heuristic; the empirical fit gives
    `c ≈ 0.75` while the model itself gives `c = 1`. The "probability of no new record
    ≈ 24%" is a consequence of the model only.
@@ -69,6 +70,14 @@ a wrong claim that equidistribution of `x^{3/2}` is unknown, a statement about t
 `x ≤ 10^6` range that quoted a value attained at `x = 2.8·10^7`, and a column-filter bug
 that made four scripts include a row they meant to exclude. All were found by the
 independent review and are documented in `docs/REVIEW_RESPONSE.md`.
+
+The second review round found two more, in the *rewritten* §2.1: it claimed that
+Danilov's 1982 construction "really gives `432√2`" (it gives `216√2`; the printed (9)
+has a factor-2 slip that Danilov himself corrected in 1984), and it explained the sharp
+constant `0.966` as an unstated method behind Elkies' identity, when in fact both the
+identity and the constant are stated in Danilov's 1984 letter. The evidence for the
+second point was in a paper already in the repository (Zannier 1995, p. 108) — that is,
+the mistake was not a lack of sources but a failure to read one that was already cited.
 
 The mechanical checks above are the only defence offered here, and they cover arithmetic
 and formal statements only — not the prose and not the literature.

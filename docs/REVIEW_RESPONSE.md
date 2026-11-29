@@ -111,3 +111,28 @@ correction of substance that neither the reviewer nor I had:
 The second review round therefore has a clear target: the new §2.1 and §4.4, and the
 two claims that still rest on secondary sources (Davenport 1965, the completeness
 statement for `x < 10^45`).
+
+## Second review round (2026-11-29)
+
+A second, targeted review (`docs/REVIEW_PROMPT_ROUND2.md`) attacked the new §2.1, §2.4
+and §4.4. It found **two substantive errors, both in §2.1**, and both are confirmed here
+after checking the sources myself.
+
+| # | finding | my verdict | action |
+|---|---|---|---|
+| E1 | Danilov's 1982 construction gives `216√2 ≈ 305.5`, not `432√2 ≈ 610.9`: (9) is printed as `−432P+864`, but (8) divided by 8 is `−216P+432`, and Danilov's own 1984 erratum says exactly that | **confirmed** — the erratum is quoted on p. 457 of Mat. Zametki 36:3 | §2.1 rewritten |
+| E2 | the identity (37) and the constant `0.97` are in Danilov's **1984** letter, not in the 1982 note; Elkies' `[D1]` points at the wrong Danilov paper | **confirmed** — the letter's (1) is `(t²+4t−1)³ − [(t+5)²+1](t²+t−1)² = 54t−27`, and `u = 125t−62` turns it into (37) | §2.1 and §4.4 rewritten |
+| E3 | bibliographic slips: Danilov 1982 is pp. 273–275, Zannier's article is pp. 107–137 | **confirmed** | fixed |
+
+Also fixed: three "Elkies 1998" labels (now "1998/2000"), the "under 10 s" Lean timing
+claim, and the asserted `1.0353` bound in §4.4 (now stated as a numerical maximum over
+the computed range, with the limit as the actual statement).
+
+**What I should have caught.** Zannier 1995, p. 108 — an article that was already in the
+repository and that I cited — says: "Danilov's result [Dan] … `0.97|x|^{1/2}` … (in fact
+Schinzel has shown that one may take `54/(25√5)` in place of `0.97`)". The evidence that
+should have stopped the §2.1 reconstruction was on my own desk. The reviewer's E2 is
+correct, and the citation to the 1984 letter is now in §2.1.
+
+Everything else in round 2 came out clean: §4.4 (identity, symbolic check, derivation,
+Pell reformulation, limit), the count 44, Davenport via Zannier, and all round-1 fixes.

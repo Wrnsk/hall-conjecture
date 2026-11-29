@@ -58,7 +58,8 @@ def HallWeak : Prop :=
 
 /-! ## Elkies' record example, and the death of Hall's own constant -/
 
-/-- Elkies (1998): `x = 5853886516781223`, `y = 447884928428402042307918`
+/-- Elkies (announced 1998, published in ANTS-IV 2000): `x = 5853886516781223`,
+`y = 447884928428402042307918`
 satisfy `x^3 - y^2 = 1641843`.  Hence the Hall ratio `sqrt(x)/|x^3-y^2|` equals
 `46.60049...`, still the record.  (Note: `gcd(x,y) = 3`, so this is a
 counterexample to the non-coprime form only.) -/
