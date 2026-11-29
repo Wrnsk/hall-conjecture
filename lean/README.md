@@ -31,6 +31,8 @@ footprint low enough to compile on a 6 GB machine). It proves:
 | `danilov_identity` | `(u²+4u−1)³ − [(u+5)²+1](u²+u−1)² = 54u − 27` (Danilov 1984) |
 | `substitution_125` | `u = 125t − 62` maps one to the other |
 | `family_k` | if `A(t) = w²` then `(X(t), w·B(t))` has `x³ − y² = 27(2t−1)` |
+| `pell_family` | if `(5s+3)² − 125w² = −1` then `(5s²−1, w(25s²−15s+1))` has `25(x³−y²) = 27(2s−1)` |
+| `pell_good` | for `\|s\| ≥ 100` that pair satisfies `\|k\| < √x` |
 | `le_sqrt_cube` | `x ≤ Nat.sqrt (x³)` |
 | `candidate_int` | if `25k² ≤ x` then `y` is one of the two integers closest to `x^{3/2}` |
 | `certificate_both` | the finite check passes for both candidates, all `x ≤ 10^6` |

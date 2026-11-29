@@ -193,6 +193,34 @@ theorem hall_C_one_fifth_small (x y : ℕ) (hx : 0 < x) (hN : x ≤ 10 ^ 6)
         linarith
       exact_mod_cast h0'
 
+
+/-- **The family in the Pell variable.**  If (5s+3)^2 - 125 w^2 = -1 then
+x = 5s^2 - 1, y = w(25s^2 - 15s + 1) satisfy 25 (x^3 - y^2) = 27(2s-1). -/
+theorem pell_family (s w : ℤ) (h : (5 * s + 3) ^ 2 - 125 * w ^ 2 = -1) :
+    25 * ((5 * s ^ 2 - 1) ^ 3 - (w * (25 * s ^ 2 - 15 * s + 1)) ^ 2) = 27 * (2 * s - 1) := by
+  have H := danilov_identity (5 * s - 2)
+  have h1 : (5 * s - 2) ^ 2 + 4 * (5 * s - 2) - 1 = 5 * (5 * s ^ 2 - 1) := by ring
+  have h2 : ((5 * s - 2) + 5) ^ 2 + 1 = 125 * w ^ 2 := by
+    have : (5 * s - 2) + 5 = 5 * s + 3 := by ring
+    rw [this]; linarith
+  have h3 : (5 * s - 2) ^ 2 + (5 * s - 2) - 1 = 25 * s ^ 2 - 15 * s + 1 := by ring
+  have h4 : 54 * (5 * s - 2) - 27 = 135 * (2 * s - 1) := by ring
+  rw [h1, h2, h3, h4] at H
+  nlinarith [H]
+
+/-- For |s| ≥ 100 such a pair is a **good example**: |k| < sqrt x, in the integer
+form (27(2s-1))^2 < 625 (5s^2 - 1). -/
+theorem pell_good (s : ℤ) (hs : 100 ≤ |s|) :
+    (27 * (2 * s - 1)) ^ 2 < 625 * (5 * s ^ 2 - 1) := by
+  by_cases hpos : 0 ≤ s
+  · have h1 : (100 : ℤ) ≤ s := by rwa [abs_of_nonneg hpos] at hs
+    nlinarith
+  · have hneg : s < 0 := by omega
+    have h1 : s ≤ -100 := by
+      have := abs_of_neg hneg
+      omega
+    nlinarith
+
 open Filter Topology
 
 /-- **The limit along the family** (the asymptotic step of the report, 4.4):
