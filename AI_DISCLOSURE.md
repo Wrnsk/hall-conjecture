@@ -29,11 +29,12 @@ These claims are backed by code in this repository and can be re-run:
   known examples and finds no others (`python/search.py`).
 * **The Lean files.** `lean/Hall.lean` is checked by Lean's kernel and uses only the
   core library. `lean/HallMathlib.lean` is checked by Lean 4.37.0-rc1 against Mathlib
-  revision `8db25d8`; it imports only `Mathlib.Tactic.Ring` and `Mathlib.Tactic.Linarith`.
-  It contains 8 theorems, including `candidate_int` (the elementary reduction that was
-  the stated gap in the first version) and `hall_C_one_fifth_small` (Hall's `C = 1/5`
-  for every `x ≤ 10^6`, with no unformalised step). The checks are not decorative:
-  appending a false statement makes Lean fail.
+  revision `8db25d8`; it imports only three Mathlib modules (`Ring`, `Linarith`,
+  `Analysis.SpecialFunctions.Pow.Real`). It contains 9 theorems, including
+  `candidate_int` (the elementary reduction that was the stated gap in the first
+  version), `hall_C_one_fifth_small` (Hall's `C = 1/5` for every `x ≤ 10^6`, with no
+  unformalised step) and `family_ratio_tendsto` (the limit `54/(25√5)` along the
+  family). The checks are not decorative: appending a false statement makes Lean fail.
 * **The family limit.** `python/families.py` checks the Elkies identity (37) exactly at
   ten integer points; both sides are polynomials of degree ≤ 6, so seven points already
   force the identity, and the limit `|k|/√x → 54/(25√5)` then follows from the identity
@@ -50,7 +51,10 @@ Be careful with the following. They are plausible but unverified.
    Davenport 1965 itself, and Griffith's method paper were **not** read; statements
    resting on them come from secondary sources. In particular, Davenport's bound is
    quoted from Zannier's Acta Arithmetica paper, which states it verbatim on its first
-   page.
+   page. Two attempts to reach further primary sources failed: the *Collected Works of
+   Harold Davenport* scan at archive.org is access-restricted (the OCR text returns 401),
+   and the full text of AKR behind `hdl.handle.net/11250/4044010` resolves to a
+   JavaScript archive (`nva.sikt.no`) from which the PDF could not be retrieved.
 2. **The heuristic model.** `N(X) ≈ c·ln X` is a heuristic; the empirical fit gives
    `c ≈ 0.75` while the model itself gives `c = 1`. The "probability of no new record
    ≈ 24%" is a consequence of the model only.

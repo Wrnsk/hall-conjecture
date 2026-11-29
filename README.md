@@ -32,7 +32,7 @@ The long-form write-up (in Russian) is [`docs/REPORT.md`](docs/REPORT.md).
 | The absence of a record since 1998 is *not* evidence for boundedness: under the heuristic the probability is ≈ 24% | `python/empirics.py` |
 | The Danilov–Elkies family is `x = 5s² − 1` with `s = (L(30n−15) + 6(−1)^{n+1})/10`; along it `\|k\|/√x → 54/(25√5)` and `r → 25√5/54 = 1.035216656...`, so the family cannot disprove the strong form | `python/families.py`; the limit follows from Elkies' identity (37), not just from numerics |
 | No second parametric family is visible: the only shape shared by ≥ 3 published examples is `x = 5s² − 1` | `python/families.py` |
-| A machine-checked Lean 4 dossier, in two tiers: `Hall.lean` (core only, no Mathlib, 8 theorems, 10–20 s) and `HallMathlib.lean` (needs Mathlib; proves the Danilov–Elkies identity, the reduction lemma, and **Hall's `C = 1/5` for all `x ≤ 10^6` with no gap**) | `lean/` |
+| A machine-checked Lean 4 dossier, in two tiers: `Hall.lean` (core only, no Mathlib, 8 theorems, 10–20 s) and `HallMathlib.lean` (needs Mathlib; proves the Danilov–Elkies identity, the reduction lemma, the limit `54/(25√5)`, and **Hall's `C = 1/5` for all `x ≤ 10^6` with no gap**) | `lean/` |
 
 The Lean file proves, among other things, that `C = 1/5` and `C = 1/46` both fail
 (counterexample: Elkies' pair, announced 1998 and published in 2000), that `C = 1/47` is consistent with all 79 rows,

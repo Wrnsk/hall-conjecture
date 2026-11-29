@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Hall
@@ -191,5 +192,86 @@ theorem hall_C_one_fifth_small (x y : ℕ) (hx : 0 < x) (hN : x ≤ 10 ^ 6)
         have hh : (x : ℤ) ^ 3 - (((s + 1 : ℕ)) : ℤ) ^ 2 = 0 := by simpa [diff] using h0
         linarith
       exact_mod_cast h0'
+
+open Filter Topology
+
+/-- **The limit along the family** (the asymptotic step of the report, 4.4):
+27|2t-1| / sqrt(5^5 t^2 - 3000t + 719) -> 54/(25 sqrt 5) as 	 -> +inf. -/
+theorem family_ratio_tendsto :
+    Tendsto (fun t : ℝ => (27 * |2 * t - 1|) / Real.sqrt ((5:ℝ)^5 * t^2 - 3000*t + 719))
+      atTop (𝓝 (54 / (25 * Real.sqrt 5))) := by
+  have hs : Real.sqrt ((5:ℝ)^5) = 25 * Real.sqrt 5 := by
+    rw [show ((5:ℝ)^5) = 625 * 5 by norm_num,
+      Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 625),
+      show (625:ℝ) = 25^2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 25)]
+  have hden : Tendsto (fun t : ℝ => Real.sqrt ((5:ℝ)^5 * t^2 - 3000*t + 719) / t)
+      atTop (𝓝 (25 * Real.sqrt 5)) := by
+    have heq : (fun t : ℝ => Real.sqrt ((5:ℝ)^5 * t^2 - 3000*t + 719) / t)
+        =ᶠ[atTop] (fun t : ℝ => Real.sqrt (((5:ℝ)^5 * t^2 - 3000*t + 719) / t^2)) := by
+      filter_upwards [Ioi_mem_atTop (1:ℝ)] with t ht
+      have ht1 : (1:ℝ) < t := ht
+      have ht0 : (0:ℝ) < t := by linarith
+      have hq0 : (0:ℝ) ≤ (5:ℝ)^5 * t^2 - 3000*t + 719 := by nlinarith
+      conv_rhs => rw [Real.sqrt_div hq0, Real.sqrt_sq (le_of_lt ht0)]
+    rw [tendsto_congr' heq]
+    have hq : Tendsto (fun t : ℝ => ((5:ℝ)^5 * t^2 - 3000*t + 719) / t^2)
+        atTop (𝓝 ((5:ℝ)^5)) := by
+      have hsub : (fun t : ℝ => ((5:ℝ)^5 * t^2 - 3000*t + 719) / t^2)
+          =ᶠ[atTop] (fun t : ℝ => (5:ℝ)^5 - 3000 / t + 719 / t^2) := by
+        filter_upwards [Ioi_mem_atTop (1:ℝ)] with t ht
+        have ht1 : (1:ℝ) < t := ht
+        have ht0 : t ≠ 0 := ne_of_gt (by linarith : (0:ℝ) < t)
+        field_simp
+      rw [tendsto_congr' hsub]
+      have h1 : Tendsto (fun t : ℝ => (3000:ℝ) / t) atTop (𝓝 0) :=
+        tendsto_const_nhds.div_atTop tendsto_id
+      have ht2 : Tendsto (fun t : ℝ => t^2) atTop atTop := tendsto_pow_atTop (by norm_num)
+      have h2 : Tendsto (fun t : ℝ => (719:ℝ) / t^2) atTop (𝓝 0) :=
+        tendsto_const_nhds.div_atTop ht2
+      have h3 := ((tendsto_const_nhds : Tendsto (fun _ : ℝ => (5:ℝ)^5) atTop (𝓝 ((5:ℝ)^5))).sub h1).add h2
+      simpa using h3
+    have h4 : Tendsto (fun t : ℝ => Real.sqrt (((5:ℝ)^5 * t^2 - 3000*t + 719) / t^2))
+        atTop (𝓝 (Real.sqrt ((5:ℝ)^5))) :=
+      (Real.continuous_sqrt.tendsto ((5:ℝ)^5)).comp hq
+    rw [hs] at h4
+    exact h4
+  have hnum : Tendsto (fun t : ℝ => 27 * |2 * t - 1| / t) atTop (𝓝 54) := by
+    have heq : (fun t : ℝ => 27 * |2 * t - 1| / t)
+        =ᶠ[atTop] (fun t : ℝ => 27 * ((2 * t - 1) / t)) := by
+      filter_upwards [Ioi_mem_atTop (1:ℝ)] with t ht
+      have ht1 : (1:ℝ) < t := ht
+      have hpos : (0:ℝ) < 2 * t - 1 := by linarith
+      rw [abs_of_pos hpos]
+      ring
+    rw [tendsto_congr' heq]
+    have hbase : Tendsto (fun t : ℝ => (2 * t - 1) / t) atTop (𝓝 2) := by
+      have heq2 : (fun t : ℝ => (2 * t - 1) / t) =ᶠ[atTop] (fun t : ℝ => 2 - 1 / t) := by
+        filter_upwards [Ioi_mem_atTop (1:ℝ)] with t ht
+        have ht1 : (1:ℝ) < t := ht
+        have ht0 : t ≠ 0 := ne_of_gt (by linarith : (0:ℝ) < t)
+        field_simp
+      rw [tendsto_congr' heq2]
+      have h1 : Tendsto (fun t : ℝ => (1:ℝ) / t) atTop (𝓝 0) :=
+        tendsto_const_nhds.div_atTop tendsto_id
+      have h3 := (tendsto_const_nhds : Tendsto (fun _ : ℝ => (2:ℝ)) atTop (𝓝 2)).sub h1
+      simpa using h3
+    have h27 : Tendsto (fun t : ℝ => 27 * ((2 * t - 1) / t)) atTop (𝓝 (27 * 2)) :=
+      hbase.const_mul 27
+    have h54 : (27:ℝ) * 2 = 54 := by norm_num
+    rw [h54] at h27
+    simpa [mul_div_assoc] using h27
+  have hne : (25:ℝ) * Real.sqrt 5 ≠ 0 := by positivity
+  have hdiv := hnum.div hden hne
+  have hfun : (fun t : ℝ => 27 * |2 * t - 1| / t) / (fun t : ℝ => Real.sqrt ((5:ℝ)^5 * t^2 - 3000*t + 719) / t)
+      =ᶠ[atTop] (fun t : ℝ => (27 * |2 * t - 1|) / Real.sqrt ((5:ℝ)^5 * t^2 - 3000*t + 719)) := by
+    filter_upwards [Ioi_mem_atTop (1:ℝ)] with t ht
+    have ht1 : (1:ℝ) < t := ht
+    have ht0 : (0:ℝ) < t := by linarith
+    have hq0 : (0:ℝ) < Real.sqrt ((5:ℝ)^5 * t^2 - 3000*t + 719) := by
+      apply Real.sqrt_pos.mpr
+      nlinarith
+    simp only [Pi.div_apply]
+    field_simp
+  exact hdiv.congr' hfun
 
 end Hall

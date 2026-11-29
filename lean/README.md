@@ -21,8 +21,9 @@ reduction lemma. That is tier 2.
 
 ## Tier 2 — `HallMathlib.lean` (needs Mathlib)
 
-Imports only `Mathlib.Tactic.Ring` and `Mathlib.Tactic.Linarith` (not all of Mathlib —
-this keeps the memory footprint low enough to compile on a 6 GB machine). It proves:
+Imports only `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith` and
+`Mathlib.Analysis.SpecialFunctions.Pow.Real` (not all of Mathlib — this keeps the memory
+footprint low enough to compile on a 6 GB machine). It proves:
 
 | theorem | statement |
 |---|---|
@@ -34,6 +35,7 @@ this keeps the memory footprint low enough to compile on a 6 GB machine). It pro
 | `candidate_int` | if `25k² ≤ x` then `y` is one of the two integers closest to `x^{3/2}` |
 | `certificate_both` | the finite check passes for both candidates, all `x ≤ 10^6` |
 | **`hall_C_one_fifth_small`** | **`25(x³−y²)² > x` for all `x ≤ 10^6`, all `y` with `y² ≠ x³`** |
+| `family_ratio_tendsto` | `27\|2t−1\| / √(5⁵t² − 3000t + 719) → 54/(25√5)` as `t → +∞` |
 
 The last one is the statement `|x³ − y²| > √x / 5`, i.e. Hall's own `C = 1/5`, with no
 gap and no unformalised step, for the whole range.
