@@ -1,5 +1,7 @@
 # Hall's conjecture — an exploration
 
+[![check](https://github.com/Wrnsk/hall-conjecture/actions/workflows/check.yml/badge.svg)](https://github.com/Wrnsk/hall-conjecture/actions/workflows/check.yml)
+
 Hall's conjecture (M. Hall Jr., 1971) is about the gap between a perfect cube and a
 perfect square: with `k = x³ − y²` and `r = √x / |k|`,
 

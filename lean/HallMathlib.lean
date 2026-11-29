@@ -43,6 +43,16 @@ theorem substitution_125 (t : ℤ) :
     54 * (125 * t - 62) - 27 = 125 * (27 * (2 * t - 1)) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
 
+/-- **The family in one line.**  If `A(t) = 5³t² − 114t + 26` is a square, `w² = A(t)`,
+then the pair `(X(t), w·B(t))` has `x³ − y² = 27(2t − 1)`, hence Hall ratio tending to
+`25√5/54`.  This is the step from the identity to the pair. -/
+theorem family_k (t w : ℤ) (hA : 5 ^ 3 * t ^ 2 - 114 * t + 26 = w ^ 2) :
+    (5 ^ 5 * t ^ 2 - 3000 * t + 719) ^ 3 -
+        (w * (5 ^ 6 * t ^ 2 - 5 ^ 3 * 123 * t + 3781)) ^ 2 = 27 * (2 * t - 1) := by
+  have hw : w ^ 2 = 5 ^ 3 * t ^ 2 - 114 * t + 26 := hA.symm
+  rw [mul_pow, hw]
+  exact elkies_identity t
+
 /-! ## The reduction to the two nearest squares -/
 
 /-- `isqrt (x^3)` is at least `x`. -/

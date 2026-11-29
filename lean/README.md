@@ -29,6 +29,7 @@ this keeps the memory footprint low enough to compile on a 6 GB machine). It pro
 | `elkies_identity` | `X³ − A·B² = 27(2t−1)` for all `t : ℤ` (Elkies 2000, eq. (37)) |
 | `danilov_identity` | `(u²+4u−1)³ − [(u+5)²+1](u²+u−1)² = 54u − 27` (Danilov 1984) |
 | `substitution_125` | `u = 125t − 62` maps one to the other |
+| `family_k` | if `A(t) = w²` then `(X(t), w·B(t))` has `x³ − y² = 27(2t−1)` |
 | `le_sqrt_cube` | `x ≤ Nat.sqrt (x³)` |
 | `candidate_int` | if `25k² ≤ x` then `y` is one of the two integers closest to `x^{3/2}` |
 | `certificate_both` | the finite check passes for both candidates, all `x ≤ 10^6` |

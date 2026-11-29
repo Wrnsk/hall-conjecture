@@ -1,0 +1,40 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-core:
+    name: Lean (tier 1, no Mathlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check lean/Hall.lean
+        working-directory: lean
+        run: lean Hall.lean
+
+  python:
+    name: Python checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact verification of the published table
+        run: python python/analysis.py
+      - name: Exhaustive search to 10^6
+        run: python python/search.py 1000000
+      - name: Family structure
+        run: python python/families.py
+
+# Tier 2 (lean/HallMathlib.lean, needs Mathlib) is deliberately not built in CI:
+# it needs a ~6 GB Mathlib cache and 20+ minutes.  See lean/README.md for the
+# local build instructions.
