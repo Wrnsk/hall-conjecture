@@ -221,6 +221,63 @@ theorem pell_good (s : ℤ) (hs : 100 ≤ |s|) :
       omega
     nlinarith
 
+/-- The unit `930249 + 83204√125`, of norm `1`. -/
+def ua : ℤ := 930249
+def ub : ℤ := 83204
+
+lemma unit_norm : ua ^ 2 - 125 * ub ^ 2 = 1 := by unfold ua ub; norm_num
+
+lemma ua_pos : (0:ℤ) < ua := by unfold ua; norm_num
+lemma ub_pos : (0:ℤ) < ub := by unfold ub; norm_num
+
+/-- The orbit of the solution `(682, 61)` of `X^2 - 125 W^2 = -1` under that unit. -/
+def pellP : ℕ → ℤ × ℤ
+  | 0 => (682, 61)
+  | n + 1 =>
+      let p := pellP n
+      (ua * p.1 + 125 * ub * p.2, ub * p.1 + ua * p.2)
+
+lemma norm_step (x w : ℤ) :
+    (ua * x + 125 * ub * w) ^ 2 - 125 * (ub * x + ua * w) ^ 2
+      = (x ^ 2 - 125 * w ^ 2) * (ua ^ 2 - 125 * ub ^ 2) := by
+  unfold ua ub; ring
+
+lemma pellP_norm : ∀ n, (pellP n).1 ^ 2 - 125 * (pellP n).2 ^ 2 = -1
+  | 0 => by norm_num [pellP]
+  | n + 1 => by
+      have ih := pellP_norm n
+      show (ua * (pellP n).1 + 125 * ub * (pellP n).2) ^ 2
+          - 125 * (ub * (pellP n).1 + ua * (pellP n).2) ^ 2 = -1
+      rw [norm_step, ih, unit_norm, mul_one]
+
+lemma pellP_pos : ∀ n, 0 < (pellP n).1 ∧ 0 < (pellP n).2
+  | 0 => by norm_num [pellP]
+  | n + 1 => by
+      have ih := pellP_pos n
+      show 0 < ua * (pellP n).1 + 125 * ub * (pellP n).2 ∧
+           0 < ub * (pellP n).1 + ua * (pellP n).2
+      constructor <;> nlinarith [ih.1, ih.2, ua_pos, ub_pos]
+
+lemma pellP_lt (n : ℕ) : (pellP n).1 < (pellP (n + 1)).1 := by
+  have ih := pellP_pos n
+  show (pellP n).1 < ua * (pellP n).1 + 125 * ub * (pellP n).2
+  nlinarith [ih.1, ih.2, ua_pos, ub_pos]
+
+lemma pellP_ge (n : ℕ) : (682:ℤ) + n ≤ (pellP n).1 := by
+  induction n with
+  | zero => simp [pellP]
+  | succ k ih =>
+      have := pellP_lt k
+      push_cast
+      linarith
+
+/-- **The negative Pell equation `X^2 - 125 W^2 = -1` has infinitely many solutions.** -/
+theorem pell_infinite (N : ℤ) : ∃ X W : ℤ, N ≤ X ∧ X ^ 2 - 125 * W ^ 2 = -1 := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, N - 682 < n := exists_nat_gt (N - 682)
+  refine ⟨(pellP n).1, (pellP n).2, ?_, pellP_norm n⟩
+  have := pellP_ge n
+  linarith
+
 open Filter Topology
 
 /-- **The limit along the family** (the asymptotic step of the report, 4.4):
