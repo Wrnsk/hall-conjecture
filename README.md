@@ -30,7 +30,7 @@ The long-form write-up (in Russian) is [`docs/REPORT.md`](docs/REPORT.md).
 | The absence of a record since 1998 is *not* evidence for boundedness: under the heuristic the probability is ≈ 24% | `python/empirics.py` |
 | The Danilov–Elkies family is `x = 5s² − 1` with `s = (L(30n−15) + 6(−1)^{n+1})/10`; along it `\|k\|/√x → 54/(25√5)` and `r → 25√5/54 = 1.035216656...`, so the family cannot disprove the strong form | `python/families.py`; the limit follows from Elkies' identity (37), not just from numerics |
 | No second parametric family is visible: the only shape shared by ≥ 3 published examples is `x = 5s² − 1` | `python/families.py` |
-| A machine-checked Lean 4 dossier: 8 theorems, no Mathlib, compiles in 10–20 s depending on the machine | `lean/Hall.lean` |
+| A machine-checked Lean 4 dossier, in two tiers: `Hall.lean` (core only, no Mathlib, 8 theorems, 10–20 s) and `HallMathlib.lean` (needs Mathlib; proves the Danilov–Elkies identity, the reduction lemma, and **Hall's `C = 1/5` for all `x ≤ 10^6` with no gap**) | `lean/` |
 
 The Lean file proves, among other things, that `C = 1/5` and `C = 1/46` both fail
 (counterexample: Elkies' pair, announced 1998 and published in 2000), that `C = 1/47` is consistent with all 79 rows,
@@ -42,6 +42,7 @@ and a finite arithmetic certificate for `x ≤ 10^6`.
 data/     published dataset (79 rows) and the log of the 10^8 search
 python/   analysis.py, search.py, empirics.py, families.py, plot.py
 lean/     Hall.lean            (Lean 4 core only, no Mathlib)
+          HallMathlib.lean     (needs Mathlib; see lean/README.md)
 docs/     REPORT.md            long write-up, in Russian
           REVIEW_PROMPT.md     prompt for an independent adversarial review
 figures/  hall_record.png
@@ -104,10 +105,9 @@ produced with AI assistance.
 * Literature: the two primary sources (Danilov 1982, Elkies 2000) were read for this
   version, but Aanderaa–Kristiansen–Ruud 2018, Davenport 1965 and Griffith's method
   paper were not. Claims resting only on Wikipedia or on a dataset README are flagged.
-* No general finite verification in Lean: `certificate_1e6` checks the two candidate
-  squares for every `x ≤ 10^6`, but the elementary reduction lemma that turns this into
-  a statement about *all* `y` is not formalised (it is one paragraph of monotonicity
-  and ring bookkeeping, much easier with Mathlib).
+* Nothing here proves Hall's conjecture for *all* `x`: `hall_C_one_fifth_small` covers
+  `x ≤ 10^6` only. The reduction lemma it uses is fully formalised, so the range could be
+  extended by more computation, not by more mathematics.
 
 An independent adversarial review of the first version found several real errors
 (a wrong count, a wrong attribution, a column-filter bug in four scripts, and two

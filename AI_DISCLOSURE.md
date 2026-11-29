@@ -27,8 +27,13 @@ These claims are backed by code in this repository and can be re-run:
   (`python/analysis.py`).
 * **The exhaustive search to `10^8`.** Independent of the dataset; reproduces the 9
   known examples and finds no others (`python/search.py`).
-* **The Lean file.** `lean/Hall.lean` is checked by Lean's kernel. It contains 8
-  theorems. The check is not decorative: appending a false statement makes Lean fail.
+* **The Lean files.** `lean/Hall.lean` is checked by Lean's kernel and uses only the
+  core library. `lean/HallMathlib.lean` is checked by Lean 4.37.0-rc1 against Mathlib
+  revision `8db25d8`; it imports only `Mathlib.Tactic.Ring` and `Mathlib.Tactic.Linarith`.
+  It contains 8 theorems, including `candidate_int` (the elementary reduction that was
+  the stated gap in the first version) and `hall_C_one_fifth_small` (Hall's `C = 1/5`
+  for every `x ≤ 10^6`, with no unformalised step). The checks are not decorative:
+  appending a false statement makes Lean fail.
 * **The family limit.** `python/families.py` checks the Elkies identity (37) exactly at
   ten integer points; both sides are polynomials of degree ≤ 6, so seven points already
   force the identity, and the limit `|k|/√x → 54/(25√5)` then follows from the identity

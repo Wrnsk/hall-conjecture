@@ -1,5 +1,6 @@
 # Lean toolchain, if kept inside the working tree (several GB)
 dsh-lean/
+lean/.lake/
 *.olean
 *.ilean
 .lake/

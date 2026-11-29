@@ -1,0 +1,26 @@
+name = "hall"
+version = "0.2.0"
+defaultTargets = ["Hall", "HallMathlib"]
+
+# Mathlib is pinned to the revision the proofs in HallMathlib.lean were checked against.
+#
+# If a git clone of Mathlib4 is slow on your network, download the tarball of that commit
+# (https://codeload.github.com/leanprover-community/mathlib4/zip/<rev>) and use a path
+# requirement instead of the git one:
+#
+#   [[require]]
+#   name = "mathlib"
+#   path = "/absolute/path/to/mathlib4"
+#
+# See README.md in this directory.
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "8db25d8bb8397adf67fc37c545cded8e15c9ab26"
+
+[[lean_lib]]
+name = "Hall"
+
+[[lean_lib]]
+name = "HallMathlib"
